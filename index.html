@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOKUTO KOBAYASHI portfolio 2026</title>
+<meta name="description" content="小林北斗（HOKUTO KOBAYASHI）のポートフォリオサイト。「これでいい」より「これがいい！」を、ふれて、見立てて、捉えて、つくるデザイナーです。UI・UX、空間・プロダクト、ゲームなど14の作品を掲載しています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HOKUTO KOBAYASHI portfolio 2026">
+<meta property="og:title" content="HOKUTO KOBAYASHI portfolio 2026">
+<meta property="og:description" content="小林北斗（HOKUTO KOBAYASHI）のポートフォリオサイト。「これでいい」より「これがいい！」を、ふれて、見立てて、捉えて、つくるデザイナーです。UI・UX、空間・プロダクト、ゲームなど14の作品を掲載しています。">
+<meta property="og:url" content="https://hokutokobayashi-portfolio.vercel.app/">
+<meta property="og:image" content="https://hokutokobayashi-portfolio.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HOKUTO KOBAYASHI portfolio 2026">
+<meta name="twitter:description" content="小林北斗（HOKUTO KOBAYASHI）のポートフォリオサイト。「これでいい」より「これがいい！」を、ふれて、見立てて、捉えて、つくるデザイナーです。UI・UX、空間・プロダクト、ゲームなど14の作品を掲載しています。">
+<meta name="twitter:image" content="https://hokutokobayashi-portfolio.vercel.app/og.png">
+
 <link rel="icon" href="assets/icon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16.png">
@@ -16,6 +31,32 @@
 
 :root{color-scheme:light}
 html,body{background:#fff;color:#000}
+
+/* ===== QA修正 2026-12-02 ===== */
+/* 1) スマホでゲーム機を大きく＋ボタンの押せる範囲を見た目より広く */
+.ds-stage .dpad button,.ds-stage .abxy button{position:relative}
+.ds-stage .dpad button::after{content:"";position:absolute;inset:-9px}
+.ds-stage .dpad .u::after{bottom:0}.ds-stage .dpad .d::after{top:0}.ds-stage .dpad .l::after{right:0}.ds-stage .dpad .r::after{left:0}
+.ds-stage .abxy button::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.ds-stage .abxy .a{z-index:2}
+@media(max-width:720px){.hero-device{width:min(440px,88vw)!important}.hero-device .ds{width:min(440px,88vw)!important}}
+/* 2) スマホの more を押しやすく */
+.works-more .more-button{min-height:44px;min-width:120px;padding:12px 32px}
+/* 3) works の最後の段の空きマスを「つくりつづけています」で埋める */
+.works-grid::after{content:"つくりつづけています";display:none;align-items:center;justify-content:center;background:var(--paper,#f5f5f2);color:var(--muted);font-size:13px;letter-spacing:.08em;box-shadow:0 0 0 1px #d9d8d3;pointer-events:none}
+@media(min-width:1440px){
+.works-grid:has(>.work-tile:last-child:nth-child(4n+1))::after{display:flex;grid-column:span 3}
+.works-grid:has(>.work-tile:last-child:nth-child(4n+2))::after{display:flex;grid-column:span 2}
+.works-grid:has(>.work-tile:last-child:nth-child(4n+3))::after{display:flex;grid-column:span 1}}
+@media(min-width:1101px) and (max-width:1439px){
+.works-grid:has(>.work-tile:last-child:nth-child(3n+1))::after{display:flex;grid-column:span 2}
+.works-grid:has(>.work-tile:last-child:nth-child(3n+2))::after{display:flex;grid-column:span 1}}
+@media(min-width:721px) and (max-width:1100px){
+.works-grid:has(>.work-tile:last-child:nth-child(2n+1))::after{display:flex;grid-column:span 1}}
+/* 4) PDFで保存 を折り返さない */
+.pfv-dl{white-space:nowrap!important;flex:none}
+.pfv-range{min-width:0}
+@media(max-width:420px){.pfv-foot{gap:10px;padding-left:14px;padding-right:14px}.pfv-count{min-width:0}}
 </style>
 </head>
 <body>
